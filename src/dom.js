@@ -136,8 +136,8 @@ function renderTodos(project) {
             }
         });
 
-        const todoCheckLabel = document.createElement("label")
-        todoCheckLabel.textContent = "Completed"
+        const todoCheckLabel = document.createElement("label");
+        todoCheckLabel.textContent = "Completed";
 
         const todoDue = document.createElement("p");
         todoDue.classList.add("todo-date");
@@ -156,6 +156,13 @@ function renderTodos(project) {
 
         todoCheckLabel.prepend(todoCheck);
         todoDetails.append(todoDue, todoCheckLabel);
+
+        const viewDetails = document.createElement("button");
+        viewDetails.textContent = "View details";
+        viewDetails.classList.add("view-details");
+        
+        todoDetails.append(viewDetails);
+        
 
         todoListContainer.appendChild(todoItem);
     });
