@@ -8,8 +8,8 @@ class Project {
         this.todos.push(todo);
     }
 
-    removeTodo(todoToRemove) {
-        this.todos = this.todos.filter((todo) => todo !== todoToRemove);
+    removeTodo(idToRemove) {
+        this.todos = this.todos.filter((todo) => todo.id !== idToRemove);
     }
 }
 

@@ -184,7 +184,17 @@ button {
     text-decoration: line-through;
 }
 
-.view-details {
+.view-details, .delete-todo {
     padding: 0;
     width: max-content;
+}
+
+.delete-todo {
+    color: rgb(243, 107, 107);
+}
+
+.expanded-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
