@@ -160,8 +160,31 @@ function renderTodos(project) {
         const viewDetails = document.createElement("button");
         viewDetails.textContent = "View details";
         viewDetails.classList.add("view-details");
+
+        const expandedDetails = document.createElement("div");
+        expandedDetails.classList.add("expanded-details");
+        expandedDetails.hidden = true;
+
+        const todoDescription = document.createElement("p");
+        todoDescription.classList.add("expanded-todo-description");
+        todoDescription.textContent = todo.description;
         
-        todoDetails.append(viewDetails);
+        const todoNotes = document.createElement("p");
+        todoNotes.classList.add("expanded-todo-notes");
+        todoNotes.textContent = todo.notes;
+
+        expandedDetails.append(todoDescription, todoNotes);
+        todoItem.append(expandedDetails, viewDetails);
+
+        viewDetails.addEventListener("click", () => {
+            if (expandedDetails.hidden) {
+                expandedDetails.hidden = false;
+                viewDetails.textContent = "Show less";
+            } else {
+                expandedDetails.hidden = true;
+                viewDetails.textContent = "View details";
+            }
+        })
         
 
         todoListContainer.appendChild(todoItem);

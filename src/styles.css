@@ -183,3 +183,8 @@ button {
 .todo-completed h3 {
     text-decoration: line-through;
 }
+
+.view-details {
+    padding: 0;
+    width: max-content;
+}
