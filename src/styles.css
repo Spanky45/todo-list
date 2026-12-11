@@ -198,3 +198,12 @@ button {
     flex-direction: column;
     gap: 10px;
 }
+
+.expanded-details[hidden] {
+    display: none;
+}
+
+.edit-wrapper {
+    display: flex;
+    justify-content: space-between;
+}

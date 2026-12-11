@@ -173,11 +173,21 @@ function renderTodos(project) {
         todoNotes.classList.add("expanded-todo-notes");
         todoNotes.textContent = todo.notes;
 
+        const editWrapper = document.createElement("div");
+        editWrapper.classList.add("edit-wrapper");
+
         const deleteTodoBtn = document.createElement("button");
         deleteTodoBtn.classList.add("delete-todo");
         deleteTodoBtn.textContent = "delete";
 
-        expandedDetails.append(todoDescription, todoNotes, deleteTodoBtn);
+        const editBtn = document.createElement("button");
+        editBtn.classList.add("edit-todo");
+        editBtn.textContent = "Edit";
+
+
+        expandedDetails.append(todoDescription, todoNotes, editWrapper);
+        editWrapper.append(deleteTodoBtn, editBtn);
+        // expandedDetails.append(todoDescription, todoNotes, deleteTodoBtn, editBtn);
         todoItem.append(expandedDetails, viewDetails);
 
         viewDetails.addEventListener("click", () => {
@@ -188,6 +198,11 @@ function renderTodos(project) {
                 expandedDetails.hidden = true;
                 viewDetails.textContent = "View details";
             }
+        })
+
+        deleteTodoBtn.addEventListener("click", () => {
+            project.removeTodo(todo.id);
+            renderTodos(project);
         })
 
         todoListContainer.appendChild(todoItem);
