@@ -29,6 +29,25 @@ function renderProjects(manager) {
     });
 }
 
+function openEditTodoForm(todo) {
+    const addTodoBtn = document.querySelector(".add-todo-btn");
+    const addTodoForm = document.querySelector(".add-todo-form");
+    const todoTitle = document.querySelector(".todo-title");
+    const todoDescription = document.querySelector(".todo-description");
+    const todoDue = document.querySelector(".todo-due");
+    const todoPriority = document.querySelector("#todo-priority");
+    const todoNotes = document.querySelector(".todo-notes");
+
+    addTodoForm.hidden = false;
+    addTodoBtn.hidden = true;
+
+    todoTitle.value = todo.title;
+    todoDescription.value = todo.description;
+    todoDue.value = todo.dueDate;
+    todoPriority.value = todo.priority;
+    todoNotes.value = todo.notes;
+}
+
 /**
  * Displays the todos belonging to a selected project.
  *
@@ -203,6 +222,10 @@ function renderTodos(project) {
         deleteTodoBtn.addEventListener("click", () => {
             project.removeTodo(todo.id);
             renderTodos(project);
+        })
+
+        editBtn.addEventListener("click", () => {
+            openEditTodoForm(todo);
         })
 
         todoListContainer.appendChild(todoItem);
