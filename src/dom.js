@@ -1,5 +1,14 @@
 import { Todo } from "./todo";
 
+let editingTodo = null;
+const todoTitle = document.querySelector(".todo-title");
+const todoDescription = document.querySelector(".todo-description");
+const todoDue = document.querySelector(".todo-due");
+const todoPriority = document.querySelector("#todo-priority");
+const todoNotes = document.querySelector(".todo-notes");
+const confirmBtn = document.querySelector(".add-todo-submit-btn");
+const addTodoBtn = document.querySelector(".add-todo-btn");
+const addTodoForm = document.querySelector(".add-todo-form");
 
 /**
  * Displays all projects in the sidebar.
@@ -23,6 +32,7 @@ function renderProjects(manager) {
             projectTitle.textContent = project.name;
             renderTodos(project);
             manager.activeProject = project
+            resetTodoForm();
         });
 
         projectsList.appendChild(projectName);
@@ -30,13 +40,7 @@ function renderProjects(manager) {
 }
 
 function openEditTodoForm(todo) {
-    const addTodoBtn = document.querySelector(".add-todo-btn");
-    const addTodoForm = document.querySelector(".add-todo-form");
-    const todoTitle = document.querySelector(".todo-title");
-    const todoDescription = document.querySelector(".todo-description");
-    const todoDue = document.querySelector(".todo-due");
-    const todoPriority = document.querySelector("#todo-priority");
-    const todoNotes = document.querySelector(".todo-notes");
+    confirmBtn.textContent = "Save Changes";
 
     addTodoForm.hidden = false;
     addTodoBtn.hidden = true;
@@ -46,6 +50,23 @@ function openEditTodoForm(todo) {
     todoDue.value = todo.dueDate;
     todoPriority.value = todo.priority;
     todoNotes.value = todo.notes;
+
+    editingTodo = todo;
+}
+
+function resetTodoForm() {
+    todoTitle.value = "";
+    todoDescription.value = "";
+    todoNotes.value = "";
+    todoDue.value = "";
+    todoPriority.value = "low";
+
+    editingTodo = null;
+
+    confirmBtn.textContent = "Add";
+
+    addTodoForm.hidden = true;
+    addTodoBtn.hidden = false;
 }
 
 /**
@@ -278,15 +299,7 @@ function setupAddProject(manager) {
 }
 
 function setupAddTodo(manager) {
-    const addTodoBtn = document.querySelector(".add-todo-btn");
-    const addTodoForm = document.querySelector(".add-todo-form");
     const cancelTodoBtn = document.querySelector(".cancel-todo-btn");
-    const todoTitle = document.querySelector(".todo-title");
-    const todoDescription = document.querySelector(".todo-description");
-    const todoDue = document.querySelector(".todo-due");
-    const todoPriority = document.querySelector("#todo-priority");
-    const todoNotes = document.querySelector(".todo-notes");
-
 
     addTodoBtn.addEventListener("click", () => {
         addTodoForm.hidden = false;
@@ -294,15 +307,7 @@ function setupAddTodo(manager) {
     });
 
     cancelTodoBtn.addEventListener("click", () => {
-        addTodoForm.hidden = true;
-        addTodoBtn.hidden = false;
-
-        // inputs empty here
-        todoTitle.value = "";
-        todoDescription.value = "";
-        todoNotes.value = "";
-        todoDue.value = "";
-        todoPriority.value = "low";
+        resetTodoForm();
     });
 
     addTodoForm.addEventListener("submit", (e) => {
@@ -314,21 +319,21 @@ function setupAddTodo(manager) {
         const notes = todoNotes.value.trim();
         const due = todoDue.value;
 
-        const newTodo = new Todo(title, description, due, priority, notes);
+        if (editingTodo === null) {
+            const newTodo = new Todo(title, description, due, priority, notes);
 
-        manager.activeProject.addTodo(newTodo);
+            manager.activeProject.addTodo(newTodo);
+        } else {
+            editingTodo.title = title;
+            editingTodo.description = description;
+            editingTodo.priority = priority;
+            editingTodo.notes = notes;
+            editingTodo.dueDate = due;
+        }
 
         renderTodos(manager.activeProject);
 
-        addTodoForm.hidden = true;
-        addTodoBtn.hidden = false;
-        
-
-        todoTitle.value = "";
-        todoDescription.value = "";
-        todoNotes.value = "";
-        todoDue.value = "";
-        todoPriority.value = "low";
+        resetTodoForm();
     });
 }
 
