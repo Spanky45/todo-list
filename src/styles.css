@@ -93,8 +93,13 @@ button {
     gap: 4px;
 }
 
-.projects-list button {
-    width: 100%;
+.project-wrapper {
+    display: flex;
+    justify-content: space-between;
+}
+
+.delete-project {
+    color: rgb(243, 107, 107);
 }
 
 .add-project-form {

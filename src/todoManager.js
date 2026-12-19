@@ -18,8 +18,8 @@ class TodoManager {
         return this.projects.find((project) => project.name === nameToFind);
     }
 
-    removeProject(nameToRemove) {
-        this.projects = this.projects.filter((project) => project.name !== nameToRemove);
+    removeProject(idToRemove) {
+        this.projects = this.projects.filter((project) => project.id !== idToRemove);
     }
 }
 

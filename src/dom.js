@@ -24,9 +24,15 @@ function renderProjects(manager) {
     projectsList.textContent = "";
 
     manager.projects.forEach((project) => {
+        const projectWrapper = document.createElement("div");
         const projectName = document.createElement("button");
+        const projectDelete = document.createElement("button");
+
+        projectWrapper.classList.add("project-wrapper");
+        projectDelete.classList.add("delete-project");
 
         projectName.textContent = project.name;
+        projectDelete.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`;
 
         projectName.addEventListener("click", () => {
             projectTitle.textContent = project.name;
@@ -35,7 +41,24 @@ function renderProjects(manager) {
             resetTodoForm();
         });
 
-        projectsList.appendChild(projectName);
+        projectsList.appendChild(projectWrapper);
+        projectWrapper.appendChild(projectName);
+
+        if (project.name !== "Default") {
+            projectWrapper.appendChild(projectDelete);
+        }
+
+        projectDelete.addEventListener("click", () => {
+            if (project.id === manager.activeProject.id) {
+                manager.activeProject = manager.getProject("Default");
+                projectTitle.textContent = manager.activeProject.name;
+                renderTodos(manager.activeProject);
+                resetTodoForm();
+            }
+
+            manager.removeProject(project.id);
+            renderProjects(manager);
+        })
     });
 }
 
