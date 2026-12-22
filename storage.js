@@ -17,6 +17,23 @@ function loadProjects() {
             const newProject = new Project(project.name);
             newProject.id = project.id;
 
+            project.todos.forEach((todo) => {
+                const newTodo = new Todo(
+                    todo.title,
+                    todo.description,
+                    todo.dueDate,
+                    todo.priority,
+                    todo.notes
+                );
+
+                newTodo.id = todo.id;
+                newTodo.completed = todo.completed;
+                newTodo.createdAt = new Date(todo.createdAt);
+
+                newProject.addTodo(newTodo);
+
+            });
+
             restoredProjects.push(newProject);
         });
 
@@ -25,3 +42,5 @@ function loadProjects() {
 
     return null;
 }
+
+export { saveProjects, loadProjects };

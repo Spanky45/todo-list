@@ -1,4 +1,5 @@
 import { Todo } from "./todo";
+import { saveProjects } from "./storage";
 
 let editingTodo = null;
 const todoTitle = document.querySelector(".todo-title");
@@ -354,6 +355,7 @@ function setupAddTodo(manager) {
             editingTodo.dueDate = due;
         }
 
+        saveProjects(manager);
         renderTodos(manager.activeProject);
 
         resetTodoForm();
