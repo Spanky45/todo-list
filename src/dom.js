@@ -37,7 +37,7 @@ function renderProjects(manager) {
 
         projectName.addEventListener("click", () => {
             projectTitle.textContent = project.name;
-            renderTodos(project);
+            renderTodos(project, manager);
             manager.activeProject = project
             resetTodoForm();
         });
@@ -53,11 +53,12 @@ function renderProjects(manager) {
             if (project.id === manager.activeProject.id) {
                 manager.activeProject = manager.getProject("Default");
                 projectTitle.textContent = manager.activeProject.name;
-                renderTodos(manager.activeProject);
+                renderTodos(manager.activeProject, manager);
                 resetTodoForm();
             }
 
             manager.removeProject(project.id);
+            saveProjects(manager);
             renderProjects(manager);
         })
     });
@@ -98,7 +99,7 @@ function resetTodoForm() {
  *
  * @param {Project} project - The project whose todos will be displayed.
  */
-function renderTodos(project) {
+function renderTodos(project, manager) {
     const todoListContainer = document.querySelector(".todo-list");
 
     // Clear previously displayed todos when switching projects
@@ -190,8 +191,10 @@ function renderTodos(project) {
         todoCheck.type = "checkbox";
         todoCheck.checked = todo.completed;
         todoCheck.classList.add("todo-check");
+
         todoCheck.addEventListener("change", () => {
             todo.toggleComplete();
+            saveProjects(manager);
 
             if (todo.completed) {
             todoItem.classList.add("todo-completed");
@@ -266,7 +269,8 @@ function renderTodos(project) {
 
         deleteTodoBtn.addEventListener("click", () => {
             project.removeTodo(todo.id);
-            renderTodos(project);
+            saveProjects(manager);
+            renderTodos(project, manager);
         })
 
         editBtn.addEventListener("click", () => {
@@ -306,6 +310,7 @@ function setupAddProject(manager) {
         }
 
         manager.addProject(inputValue);
+        saveProjects(manager);
         renderProjects(manager);
 
         // Reset and hide the form after successful submission
@@ -356,7 +361,7 @@ function setupAddTodo(manager) {
         }
 
         saveProjects(manager);
-        renderTodos(manager.activeProject);
+        renderTodos(manager.activeProject, manager);
 
         resetTodoForm();
     });
@@ -366,7 +371,7 @@ function setupTodoSort(manager) {
     const sortSelector = document.querySelector("#todo-sort");
     
     sortSelector.addEventListener("change", () => {
-        renderTodos(manager.activeProject);
+        renderTodos(manager.activeProject, manager);
     });
 }
 
